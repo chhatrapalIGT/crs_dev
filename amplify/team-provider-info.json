@@ -1,0 +1,55 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-crs-dev-886eb-authRole",
+      "UnauthRoleArn": "arn:aws:iam::362826031414:role/amplify-crs-dev-886eb-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::362826031414:role/amplify-crs-dev-886eb-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-crs-dev-886eb-deployment",
+      "UnauthRoleName": "amplify-crs-dev-886eb-unauthRole",
+      "StackName": "amplify-crs-dev-886eb",
+      "StackId": "arn:aws:cloudformation:us-east-1:362826031414:stack/amplify-crs-dev-886eb/3c585150-556a-11ef-81b8-0affeb40b827",
+      "AmplifyAppId": "d1cnpu0d36f14u",
+      "APIGatewayAuthURL": "https://s3.amazonaws.com/amplify-crs-dev-886eb-deployment/amplify-cfn-templates/api/APIGatewayAuthStack.json"
+    },
+    "categories": {
+      "auth": {
+        "crs": {}
+      },
+      "function": {
+        "crsManageSubscription": {
+          "deploymentBucketName": "amplify-crs-dev-886eb-deployment",
+          "s3Key": "amplify-builds/crsManageSubscription-2b4546566d374a4c2f78-build.zip"
+        },
+        "crsOfficeScreen": {
+          "deploymentBucketName": "amplify-crs-dev-886eb-deployment",
+          "s3Key": "amplify-builds/crsOfficeScreen-75445935784462355141-build.zip"
+        },
+        "crsOutlook": {
+          "deploymentBucketName": "amplify-crs-dev-886eb-deployment",
+          "s3Key": "amplify-builds/crsOutlook-4f6b624b677533565777-build.zip"
+        },
+        "crsOutlookFutureMetting": {
+          "deploymentBucketName": "amplify-crs-dev-886eb-deployment",
+          "s3Key": "amplify-builds/crsOutlookFutureMetting-6a573752575068685069-build.zip"
+        },
+        "crsVerifyPrimaryEmail": {
+          "deploymentBucketName": "amplify-crs-dev-886eb-deployment",
+          "s3Key": "amplify-builds/crsVerifyPrimaryEmail-6b546d2f4d56346c5644-build.zip"
+        },
+        "crslayer2c827fc7": {
+          "deploymentBucketName": "amplify-crs-dev-886eb-deployment",
+          "s3Key": "amplify-builds/crslayer2c827fc7-LambdaLayerVersion531b8169-build.zip"
+        },
+        "outlookWebhooks": {
+          "deploymentBucketName": "amplify-crs-dev-886eb-deployment",
+          "s3Key": "amplify-builds/outlookWebhooks-30693950516532544a4a-build.zip"
+        }
+      },
+      "api": {
+        "CRSREST": {},
+        "crs": {}
+      }
+    }
+  }
+}

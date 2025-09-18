@@ -1,0 +1,265 @@
+{
+  "api": {
+    "CRSREST": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "outlookWebhooks"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "API Gateway"
+    },
+    "crs": {
+      "dependsOn": [],
+      "output": {
+        "authConfig": {
+          "additionalAuthenticationProviders": [],
+          "defaultAuthentication": {
+            "apiKeyConfig": {
+              "apiKeyExpirationDays": 365
+            },
+            "authenticationType": "API_KEY"
+          }
+        }
+      },
+      "providerPlugin": "awscloudformation",
+      "service": "AppSync"
+    }
+  },
+  "auth": {
+    "crs": {
+      "dependsOn": [],
+      "frontendAuthConfig": {
+        "mfaConfiguration": "OFF",
+        "mfaTypes": [
+          "SMS"
+        ],
+        "passwordProtectionSettings": {
+          "passwordPolicyCharacters": [],
+          "passwordPolicyMinLength": 8
+        },
+        "signupAttributes": [
+          "EMAIL"
+        ],
+        "socialProviders": [],
+        "usernameAttributes": [],
+        "verificationMechanisms": [
+          "EMAIL"
+        ]
+      },
+      "providerPlugin": "awscloudformation",
+      "service": "Cognito",
+      "serviceType": "managed"
+    }
+  },
+  "function": {
+    "crsManageSubscription": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributes": [
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "crslayer2c827fc7"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "crsOfficeScreen": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributes": [
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "crslayer2c827fc7"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "crsOutlook": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributes": [
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "crslayer2c827fc7"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "crsOutlookFutureMetting": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributes": [
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "crslayer2c827fc7"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "crsVerifyPrimaryEmail": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributes": [
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "crslayer2c827fc7"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "crslayer2c827fc7": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "LambdaLayer"
+    },
+    "outlookWebhooks": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributes": [
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "crslayer2c827fc7"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    }
+  },
+  "parameters": {
+    "AMPLIFY_function_crsManageSubscription_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "crsManageSubscription"
+        }
+      ]
+    },
+    "AMPLIFY_function_crsManageSubscription_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "crsManageSubscription"
+        }
+      ]
+    },
+    "AMPLIFY_function_crsOfficeScreen_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "crsOfficeScreen"
+        }
+      ]
+    },
+    "AMPLIFY_function_crsOfficeScreen_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "crsOfficeScreen"
+        }
+      ]
+    },
+    "AMPLIFY_function_crsOutlookFutureMetting_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "crsOutlookFutureMetting"
+        }
+      ]
+    },
+    "AMPLIFY_function_crsOutlookFutureMetting_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "crsOutlookFutureMetting"
+        }
+      ]
+    },
+    "AMPLIFY_function_crsOutlook_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "crsOutlook"
+        }
+      ]
+    },
+    "AMPLIFY_function_crsOutlook_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "crsOutlook"
+        }
+      ]
+    },
+    "AMPLIFY_function_crsVerifyPrimaryEmail_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "crsVerifyPrimaryEmail"
+        }
+      ]
+    },
+    "AMPLIFY_function_crsVerifyPrimaryEmail_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "crsVerifyPrimaryEmail"
+        }
+      ]
+    },
+    "AMPLIFY_function_crslayer2c827fc7_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "crslayer2c827fc7"
+        }
+      ]
+    },
+    "AMPLIFY_function_crslayer2c827fc7_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "crslayer2c827fc7"
+        }
+      ]
+    },
+    "AMPLIFY_function_outlookWebhooks_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "outlookWebhooks"
+        }
+      ]
+    },
+    "AMPLIFY_function_outlookWebhooks_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "outlookWebhooks"
+        }
+      ]
+    }
+  }
+}

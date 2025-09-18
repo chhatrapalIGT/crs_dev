@@ -1,0 +1,86 @@
+# This "input" configures a global authorization rule to enable public access to
+# all models in this schema. Learn more about authorization rules here: https://docs.amplify.aws/cli/graphql/authorization-rules
+input AMPLIFY {
+  globalAuthRule: AuthRule = { allow: public }
+} # FOR TESTING ONLY!
+type Todo @model {
+  id: ID!
+  name: String!
+  description: String
+}
+
+input DateTimeWithZone {
+  dateTime: String
+  timeZone: String
+}
+
+input meetingSlot {
+  Start: DateTimeWithZone
+  End: DateTimeWithZone
+}
+
+input addMeetingDataInput {
+  subject: String
+  meetingId: String
+  status: String
+  meetingTimeSlot: [meetingSlot]
+  reminderMinutesBeforeStart: Int
+  workspaceId: Int
+  meetingStartDate: String
+  meetingEndDate: String
+  organizedBy: String
+  isAllDay: Boolean
+  isDraft: Boolean
+  organizedEmail: String
+}
+input getMettingDataInput {
+  workspaceId: String!
+  currentDate: String!
+  currentTime: String!
+  email: String
+}
+input addDeviceDetailsInput {
+  deviceName: String!
+  serialNo: String!
+  deviceIp: String!
+  deviceMacAddess: String!
+}
+input isSeatAssignToScreenInput {
+  email: String!
+  currentDate: String!
+}
+input getOfficeData {
+  workspaceId: String!
+  currentDate: String!
+  currentTime: String!
+}
+
+type responseType {
+  statusCode: Int!
+  body: AWSJSON!
+  headers: AWSJSON
+}
+
+type Query {
+  isSeatAssignToScreen(input: isSeatAssignToScreenInput!): responseType
+    @function(name: "crsOfficeScreen-dev")
+
+  getOfficeData(input: getOfficeData!): responseType
+    @function(name: "crsOfficeScreen-dev")
+}
+
+type Mutation {
+  addDeviceDetails(input: addDeviceDetailsInput!): responseType
+    @function(name: "crsOfficeScreen-dev")
+
+  getMettingData(input: getMettingDataInput!): responseType
+    @function(name: "crsOutlook-dev")
+
+  addMettingData(input: addMeetingDataInput): responseType
+    @function(name: "crsOutlook-dev")
+}
+
+type Subscription {
+  ongetMettingData(workspaceId: String): responseType
+    @aws_subscribe(mutations: ["getMettingData"])
+}

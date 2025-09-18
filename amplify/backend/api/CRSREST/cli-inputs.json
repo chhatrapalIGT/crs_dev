@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "paths": {
+    "/outlook/webhook": {
+      "name": "/outlook/webhook",
+      "lambdaFunction": "outlookWebhooks",
+      "permissions": {
+        "setting": "open",
+        "auth": [
+          "create",
+          "read",
+          "update",
+          "delete"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "declaration": false,
+    "target": "ES2017",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "rootDir": "opt/utils",
+    "lib": [
+      "dom",
+      "esnext"
+    ],
+    "typeRoots": [
+      "node_modules/@types"
+    ],
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "noImplicitAny": true,
+    "skipLibCheck": true,
+    "sourceMap": false,
+    "strict": true,
+    "outDir": "opt/dist/"
+  },
+  "exclude": [
+    "/lib",
+    "node_modules",
+    "/lib/nodejs/node_modules",
+    "package-lock.json",
+    "/lib/nodejs/package-lock.json"
+  ]
+}
